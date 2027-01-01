@@ -23,7 +23,7 @@ addons.register(ADDON_ID, (api) => {
   addons.setConfig({
     sidebar: {
       ...existingSidebarConfig,
-      renderLabel: (item) => {
+      renderLabel: (item, ...rest) => {
         const { name, tags } = item;
         // Anything not in this list (e.g. future entry types) falls back to the plain label.
         const canHaveStatus = [
@@ -36,7 +36,7 @@ addons.register(ADDON_ID, (api) => {
 
         try {
           const fallbackLabel = existingSidebarConfig?.renderLabel
-            ? existingSidebarConfig.renderLabel(item)
+            ? existingSidebarConfig.renderLabel(item, ...rest)
             : name;
 
           const sidebarTagsConfig = statusAddonConfig?.sidebarTags;

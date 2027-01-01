@@ -60,4 +60,4 @@ There is a known Storybook limitation (see comment in [src/manager.jsx](src/mana
 - **Lint-staged** runs `eslint --fix` on staged JS/TS/JSON/YAML via the pre-commit hook ([lint-staged.config.cjs](lint-staged.config.cjs)).
 - ESLint uses `@etchteam` shared config; see [.eslintrc.cjs](.eslintrc.cjs) for the few overrides.
 - Source is `.js` / `.jsx` (no TypeScript). Don't introduce TS without a separate discussion — the build is set up for plain JS through tsup/swc.
-- Storybook is a **peer dependency** (`^10.0.0`). Imports come from `storybook/manager-api` and `storybook/theming` (the new Storybook 10 entry points), not from the older `@storybook/*` packages.
+- Storybook is a **peer dependency** (`^10.0.0 || ^11.0.0`). Imports come from `storybook/manager-api` and `storybook/theming` (the new Storybook 10 entry points), not from the older `@storybook/*` packages.
